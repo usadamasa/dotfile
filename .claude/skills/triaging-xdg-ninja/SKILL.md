@@ -71,7 +71,7 @@ gh issue create --repo usadamasa/dotfile --label xdg --assignee usadamasa --titl
 ## APPENDIX: xdg-ninja が見つからない
 
 xdg-ninja は Homebrew ではなく、このリポジトリの devShell (`flake.nix`) から入る。
-`command not found` は devShell が Bash へ未反映の状態で、resolving-path skill に従う。
+`command not found` は devShell が Bash へ未反映の状態で、toolchain:resolving-path skill に従う。
 
 ## APPENDIX: なぜこの分類になるか
 
