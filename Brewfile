@@ -5,6 +5,7 @@ brew "git-now"
 brew "gnu-sed"
 cask "font-cica"
 cask "font-hack-nerd-font"
+cask "font-noto-sans-cjk-jp"
 
 # 業務端末だけで使い、nixpkgs 版では足りないもの (databricks・pup は古く、envoy は darwin 非対応、tfenv は store へ書き込めない)
 if ENV["USER"] == "masaru_uchida"
