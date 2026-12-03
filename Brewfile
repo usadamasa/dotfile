@@ -5,6 +5,14 @@ brew "git-now"
 cask "font-cica"
 cask "font-hack-nerd-font"
 
+# 業務端末だけで使い、nixpkgs 版では足りないもの (databricks・pup は古く、tfenv は store へ書き込めない)
+if ENV["USER"] == "masaru_uchida"
+  tap "databricks/tap"
+  brew "databricks/tap/databricks"
+  brew "pup"
+  brew "tfenv"
+end
+
 # 以下は Homebrew で管理しない (更新のたびに sudo パスワードを要求されるため)。
 # 各アプリ自身のインストーラと自動更新に任せる。
 #   - chatgpt             : https://chatgpt.com/ から .dmg
