@@ -5,6 +5,7 @@
 {
   home.packages = with pkgs; [
     _1password-cli
+    actionlint
     # この端末では使っていないが、別の端末で使う (home/ の設定は全端末で共有する)
     aqua
     bashInteractive
@@ -21,7 +22,9 @@
     gibo
     git
     git-filter-repo
+    git-lfs
     git-wt
+    gitleaks
     # plugin (agents-daemon、orm-discovery、acm-discovery) の SessionStart hook が direnv の外で go build する。
     # orm-discovery の go.mod が 1.27.3 を要り、1.26 系の `go` だと GOTOOLCHAIN=auto で toolchain を取りに行くので版付きの attr を使う。
     #
@@ -57,6 +60,7 @@
     kubectx
     kustomize
     ncdu
+    parallel
     # npm と npx も同梱。global install 先は NPM_CONFIG_PREFIX ($XDG_DATA_HOME/npm、home/zsh.nix) で、
     # その bin は config/zsh/zprofile が PATH に載せる。
     # nixpkgs の nodejs が 24.22.1 (2026-10-21 の security release) に追いつくまで公式バイナリで代替する。
@@ -80,11 +84,21 @@
     vim
     watch
     wget
+    yq-go
     # zsh 本体と ZLE の plugin は programs.zsh (zsh.nix) が入れる。補完は profile の site-functions から読まれる
     zsh-completions
   ]
   ++ lib.optionals (username == "masaru_uchida") [
+    conftest
+    crane
+    d2
+    grpcurl
+    jwt-cli
+    k6
+    mdbook
+    open-policy-agent
     postgresql
+    protobuf
     rustup
   ];
 }
