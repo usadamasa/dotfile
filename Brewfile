@@ -1,14 +1,16 @@
 # 日常使いの CLI は home-manager (home/packages.nix)、このリポジトリの開発ツールは flake.nix の devShell に置く。
-# ここには nixpkgs に無いもののみ残す
+# ここには nixpkgs に無いもののみ残す (gnu-sed は nixpkgs だと macOS の sed を接頭辞なしで隠す)
 brew "crit"
 brew "git-now"
+brew "gnu-sed"
 cask "font-cica"
 cask "font-hack-nerd-font"
 
-# 業務端末だけで使い、nixpkgs 版では足りないもの (databricks・pup は古く、tfenv は store へ書き込めない)
+# 業務端末だけで使い、nixpkgs 版では足りないもの (databricks・pup は古く、envoy は darwin 非対応、tfenv は store へ書き込めない)
 if ENV["USER"] == "masaru_uchida"
   tap "databricks/tap"
   brew "databricks/tap/databricks"
+  brew "envoy"
   brew "pup"
   brew "tfenv"
 end
