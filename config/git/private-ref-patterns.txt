@@ -5,8 +5,8 @@
 # 対象外にした語とその理由:
 #   - 素の @usadamasa: CODEOWNERS や assignee で業務でも正当に出る
 #   - crit / dotfile / go-template: 一般語で、業務側の文脈にも自然に出る
-#   - claude-config: 「Claude Code の config」のような一般的な言い回しと区別できない。
-#     owner 付きの参照は usadamasa/ 側で拾う
+#   - claude-config (agents-config の旧名): 「Claude Code の config」のような一般的な言い回しと区別できない。
+#     旧名での owner 付きの参照は usadamasa/ 側で拾う
 #   - gh actions-lock / actions.lock: github/gh-actions-lock (GitHub 公式) を指す語で個人プロジェクトではない
 
 agents-config
