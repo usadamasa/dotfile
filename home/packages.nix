@@ -50,9 +50,7 @@
     parallel
     # npm と npx も同梱。global install 先は NPM_CONFIG_PREFIX ($XDG_DATA_HOME/npm、home/zsh.nix) で、
     # その bin は config/zsh/zprofile が PATH に載せる。
-    # nixpkgs の nodejs が 24.22.1 (2026-10-21 の security release) に追いつくまで公式バイナリで代替する。
-    # 追いついたら `nodejs` に戻す (理由と確認先は nodejs-bin.nix)
-    (callPackage ./nodejs-bin.nix { })
+    nodejs
     # cargo の openssl-sys crate が pkg-config 経由で見つける用。.pc は dev 出力にあり、
     # bin/man だけの既定出力 (outputsToInstall) では入らないので dev を明示する
     openssl.dev
