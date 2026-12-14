@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+name: claude-review
+
+# PR に claude-review ラベルを付けると、usadamasa/gh-manage の actions/claude-review で差分をレビューし、結果を PR に書く。
+# 仕組みと使い方は usadamasa/gh-manage の actions/claude-review/README.md。
+# pull_request_target なので workflow は base の commit から読む。PR の head は checkout しない
+on:
+  pull_request_target:
+    types:
+      - labeled
+
+# claude-review ラベルの run だけを PR ごとの group にまとめ、前の run を取り消す
+concurrency:
+  group: >-
+    ${{ github.workflow }}-${{ github.event.pull_request.number }}-${{
+    github.event.label.name == 'claude-review' && 'review' || github.run_id }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  judge:
+    if: github.event.label.name == 'claude-review'
+    runs-on: ubuntu-latest
+    # Claude の step はこの timeout で切る (composite の step は timeout-minutes を持てない)
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    # action が出力を返さずに落ちたときも high の error として後段へ渡す
+    outputs:
+      verdict: ${{ steps.review.outputs.verdict }}
+      risk: ${{ steps.review.outputs.risk || 'high' }}
+      source: ${{ steps.review.outputs.source || 'error' }}
+      head-sha: ${{ github.event.pull_request.head.sha }}
+    steps:
+      # ref を指定しない checkout は base を取る。claude-code-action は workspace に git の repository を要する
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - id: review
+        uses: usadamasa/gh-manage/actions/claude-review@main
+        with:
+          claude-code-oauth-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # 利用者の手元で実行・読み込みされるもの。bootstrap.sh は curl | bash で流し、
+          # config/ と home/ はシェル・git・vim の設定と home-manager の構成として手元に入る
+          high-risk-paths: |
+            ^bootstrap\.sh$
+            ^Brewfile$
+            ^config/
+            ^home/
+            ^\.editorconfig
+            ^\.yamllint\.ya?ml$
+          review-instructions: |
+            このリポジトリは利用者の macOS の環境を作る dotfile (bootstrap.sh、Brewfile、home-manager の nix、
+            zsh・git・vim の設定と git の補助スクリプト、Claude Code のプロジェクト skill)。
+            シェルの起動や git・brew・nix の実行で手元に効く挙動 (PATH、alias、hook、入るパッケージ、git の guard) が変わるか、
+            tests/ の変更が検査を弱めるなら high にする。
+
+  post:
+    needs:
+      - judge
+    # judge が失敗しても error の high を書く。ラベルの付け直しで取り消された run は書かない
+    if: ${{ !cancelled() && github.event.label.name == 'claude-review' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      # issues: write はラベルを付け外しする issues API のため
+      issues: write
+      pull-requests: write
+      statuses: write
+    steps:
+      - uses: usadamasa/gh-manage/actions/claude-review-post@main
+        with:
+          verdict: ${{ needs.judge.outputs.verdict }}
