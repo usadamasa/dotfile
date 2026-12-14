@@ -1,0 +1,4 @@
+/* Width を wide にしたときは本文の上限を外し、画面幅いっぱいまで広げる */
+:root[data-width="wide"] {
+  --content-width: 100vw;
+}

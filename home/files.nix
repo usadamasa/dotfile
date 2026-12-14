@@ -8,6 +8,8 @@ in
 {
   xdg.configFile = {
     # ~/.config/direnv は home-manager が lib/ を書くので、ディレクトリごとではなくファイル単位で張る
+    # ~/.config/crit は crit 自身が config.json を書き、agents-config が prompts/ を張るので、custom.css だけ張る
+    "crit/custom.css".source = link "config/crit/custom.css";
     "direnv/direnv.toml".source = link "config/direnv/direnv.toml";
     "git".source = link "config/git";
     "vim".source = link "config/vim";
