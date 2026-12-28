@@ -17,9 +17,9 @@ dependencies:
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
         owner_id: 44036562
         repo_id: 197814629
-    'anthropics/claude-code-action@v1.0.296':
-        ref: 'v1.0.296'
-        commit: 'sha1-d305b0f28abc435c6c13fb5a49abec683fbfc74f'
+    'anthropics/claude-code-action@v1.0.298':
+        ref: 'v1.0.298'
+        commit: 'sha1-bbf0250c9672175517039bce8e01e0ec1dfc7b23'
         owner_id: 76263028
         repo_id: 986421638
         uses:
@@ -51,11 +51,11 @@ dependencies:
         repo_id: 512644635
     'usadamasa/gh-manage@main':
         ref: 'main'
-        commit: 'sha1-eacb22b46e01763254bac96b0b40290f21691fae'
+        commit: 'sha1-a1eaecb61497f618b5c27103d859b0a50e4c325a'
         owner_id: 513226
         repo_id: 1390013800
         uses:
-            - 'anthropics/claude-code-action@v1.0.296'
+            - 'anthropics/claude-code-action@v1.0.298'
             - 'determinatesystems/nix-installer-action@v23'
             - 'nicknovitski/nix-develop@v1.2.1'
             - 'nix-community/cache-nix-action@v7.0.2'
