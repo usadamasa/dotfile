@@ -13,5 +13,10 @@ in
     "vim".source = link "config/vim";
     # ~/.config/pup は pup 自身が sessions.json とトークンファイルを書くので、ディレクトリごとではなく config.yaml だけ張る
     "pup/config.yaml".source = link "config/pup/config.yaml";
+    # wget は HSTS のキャッシュを既定で ~/.wget-hsts に書く。wgetrc は環境変数を展開しないので、
+    # 絶対パスを埋めて生成する。場所は WGETRC (home/zsh.nix) で渡す
+    "wgetrc".text = ''
+      hsts-file = ${config.xdg.dataHome}/wget-hsts
+    '';
   };
 }

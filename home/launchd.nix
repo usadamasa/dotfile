@@ -9,6 +9,7 @@ let
     "NPM_CONFIG_INIT_MODULE"
     "NPM_CONFIG_PREFIX"
     "PLATFORMIO_CORE_DIR"
+    "WGETRC"
   ] config.home.sessionVariables;
   # launchctl setenv は 1 回に 1 組しか受け付けない
   script = lib.concatLines (
