@@ -96,6 +96,8 @@ in
     CODEX_HOME = "${xdg.dataHome}/codex";
     PLATFORMIO_CORE_DIR = "${xdg.dataHome}/platformio";
     PARALLEL_HOME = "${xdg.configHome}/parallel";
+    # alias の --hsts-file は対話シェルの外の wget に効かないので、wgetrc (home/files.nix) で渡す
+    WGETRC = "${xdg.configHome}/wgetrc";
     # pkg-config は既定で profile を探さない。home.packages の各パッケージの lib/pkgconfig は
     # profileDirectory 配下へ 1 箇所に merge されるので、ここだけ通せば足りる (openssl 用に限らない)
     PKG_CONFIG_PATH = "${config.home.profileDirectory}/lib/pkgconfig";
