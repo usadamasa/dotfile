@@ -13,6 +13,7 @@ workflows:
         - 'usadamasa/gh-manage@v2027.0102.0'
     '.github/workflows/dependabot-auto-merge.yaml':
         - 'dependabot/fetch-metadata@v3.1.0'
+    '.github/workflows/pr-labels.yaml': []
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
