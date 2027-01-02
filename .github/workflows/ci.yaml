@@ -28,7 +28,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
 
-      - uses: usadamasa/gh-manage/actions/setup-nix@main
+      - uses: usadamasa/gh-manage/actions/setup-nix@v2027.0102.0
         with:
           cache: false
 
@@ -44,7 +44,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
 
-      - uses: usadamasa/gh-manage/actions/setup-nix@main
+      - uses: usadamasa/gh-manage/actions/setup-nix@v2027.0102.0
         with:
           cache: false
 
@@ -60,7 +60,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
 
-      - uses: usadamasa/gh-manage/actions/verify-actions-lock@main
+      - uses: usadamasa/gh-manage/actions/verify-actions-lock@v2027.0102.0
 
   ci-status-check:
     runs-on: ubuntu-slim

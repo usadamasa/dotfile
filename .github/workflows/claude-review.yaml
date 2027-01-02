@@ -38,7 +38,7 @@ jobs:
         with:
           persist-credentials: false
       - id: review
-        uses: usadamasa/gh-manage/actions/claude-review@main
+        uses: usadamasa/gh-manage/actions/claude-review@v2027.0102.0
         with:
           claude-code-oauth-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           # 利用者の手元で実行・読み込みされるもの。bootstrap.sh は curl | bash で流し、
@@ -70,6 +70,6 @@ jobs:
       pull-requests: write
       statuses: write
     steps:
-      - uses: usadamasa/gh-manage/actions/claude-review-post@main
+      - uses: usadamasa/gh-manage/actions/claude-review-post@v2027.0102.0
         with:
           verdict: ${{ needs.judge.outputs.verdict }}
